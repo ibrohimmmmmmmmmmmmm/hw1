@@ -1,0 +1,124 @@
+*{
+    margin: 0;
+}
+
+$displays:none,flex,grid,block, inline-block;
+$justifies: space-between, space-evenly,space-around, center,end,start;
+$items : center,start, end; 
+$wraps:wrap,nowrap;
+$selfs: center, start,end;
+
+@each $display in $displays {
+    .#{$display}{
+        display: $display;
+    }
+}
+
+@each $self in $selfs {
+    .#{$self} {
+        align-self: $self;
+    }
+}
+@each $justify in $justifies {
+    .#{$justify}{
+        justify-content: $justify;
+    }
+}
+@each $item in $items {
+    .item-#{$item}{
+        align-items: $item;
+    }
+}
+@each $wrap in $wraps {
+    .#{$wrap} {
+        flex-wrap: $wrap;
+    }
+}
+@for $i from 1 through 100{
+    .w-#{$i}{
+        width: $i*1%;
+    }
+    .margin-#{$i}{
+        margin: $i*10px;
+    }
+    .h-#{$i}{
+        height: $i*10px;
+    }
+    .size-#{$i}{
+        font-size: $i*1px;
+    }
+     .padding-#{$i}{
+        padding: $i*5px;
+    }  .pr-#{$i}{
+        padding-right: $i*5px;
+    }
+    .gap-#{$i}{
+        gap: $i*1%;
+    }
+    .radius-#{$i}{
+        border-radius: $i*1px;
+    }
+    .botton-#{$i}{
+     margin-bottom: $i*10px;   
+    }
+    .top-#{$i} {
+        margin-top: $i*10px;
+    }
+    .top-botton-#{$i} {
+        margin-top: $i*10px;
+         margin-bottom: $i*10px;
+    }
+     .mt-#{$i} {
+        margin-top: $i*10px;
+         margin-bottom: $i*10px;
+    }
+}
+$colors: (
+    xok :rgba(18, 23, 34, 0.7),
+    safed:rgba(232, 241, 255, 1),
+    siyoh:rgba(18, 23, 34, 1),
+    siyohcha:rgba(0, 0, 0, 1)
+);
+@each $name , $color in $colors {
+    .color-#{$name}{
+        color: $color;
+    }
+}
+$Bcolors: (
+    kabut:rgba(82, 144, 234, 1),
+    siyoh:rgba(18, 23, 34, 1),
+    safedcha:lightpink,
+    zardcha:rgb(207, 138, 149),
+    seriy:rgba(226, 226, 226, 1),
+    rozvi:rgba(242, 139, 100, 1)
+);
+@each $name , $Bcolor in $Bcolors {
+    .Bcolor-#{$name} {
+        background-color: $Bcolor;
+    }
+}
+@mixin btn {
+    width: 200px;
+    height: 60px;
+    color: white;
+    background-color: rgba(242, 139, 100, 1);
+    border: none;
+    border-radius: 100px;
+    font-weight: 600;
+}
+
+.tt {
+    margin: 50px auto;
+}
+.but {
+    @include btn();
+}
+.rt {
+    margin: auto;
+}
+.leftside{
+    border-radius: 10px;
+}
+.leftside p {
+    transform: rotate(90deg);
+}
